@@ -1,0 +1,22 @@
+{
+  "agent": "Agent 3 — Robustness & System Evaluation",
+  "model_checkpoint": "best.pt",
+  "dataset_source": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "experiments_executed": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
+  "status": "ALL_COMPLETED",
+  "execution_timestamp_utc": "2026-11-10T07:05:00Z",
+  "summary_metrics": {
+    "c1_brightness_f1_range": "0.9091 - 1.0000",
+    "c2_blur_f1_range": "0.8293 - 1.0000",
+    "c3_noise_f1_range": "0.5455 - 1.0000",
+    "c4_occlusion_f1_range": "0.5882 - 1.0000",
+    "c5_counting_mae": 0.27,
+    "c5_counting_rmse": 0.59,
+    "c5_exact_match_pct": 77.0,
+    "c5_within_one_pct": 96.0,
+    "c7_repeatability_pct": 100.0,
+    "c8_gpu_latency_ms": 47.5,
+    "c8_cpu_latency_ms": 1347.41,
+    "c8_checkpoint_size_mb": 63.15
+  }
+}

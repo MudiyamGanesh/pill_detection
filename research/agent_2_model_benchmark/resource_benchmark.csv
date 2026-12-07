@@ -1,0 +1,5 @@
+﻿configuration,device,batch_size,peak_gpu_vram_mb,peak_host_ram_mb,weights_size_mb,trainable_params_m
+RT-DETR-L Training,Tesla T4 GPU,8,4120,3840,63.15,32.0
+RT-DETR-L Inference,Tesla T4 GPU,1,1450,1120,63.15,32.0
+RT-DETR-L Inference,Intel i5 CPU,1,0,722,63.15,32.0
+Pretrained Base rtdetr-l.pt,Intel i5 CPU,1,0,740,63.43,32.0

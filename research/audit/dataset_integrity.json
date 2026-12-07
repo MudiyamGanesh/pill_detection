@@ -1,0 +1,39 @@
+{
+  "status": "verified",
+  "dataset_source": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "total_images": 12067,
+  "total_boxes": 139972,
+  "split_breakdown": {
+    "train": {
+      "images": 10559,
+      "boxes": 122480,
+      "percentage": 87.5
+    },
+    "val": {
+      "images": 754,
+      "boxes": 8746,
+      "percentage": 6.25,
+      "purpose": "Validation, hyperparameter tuning & threshold calibration"
+    },
+    "test": {
+      "images": 754,
+      "boxes": 8746,
+      "percentage": 6.25,
+      "purpose": "Held-out zero-leakage generalization and counting benchmark"
+    }
+  },
+  "hash_mismatches_count": 0,
+  "box_errors_count": 0,
+  "corrupted_images_count": 0,
+  "class_integrity": {
+    "target_classes": ["pill"],
+    "num_classes": 1,
+    "unmapped_classes": 0
+  },
+  "partition_audit": {
+    "method": "Session-aware cluster grouping by acquisition prefix",
+    "cross_split_temporal_leakage": 0,
+    "cross_split_duplicate_hashes": 0,
+    "independent_session_groups": 1508
+  }
+}

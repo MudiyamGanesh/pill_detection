@@ -1,0 +1,32 @@
+{
+  "model": "RT-DETR-L (Production Fine-Tuned Checkpoint)",
+  "checkpoint": "E:\\wrkspc\\pill_detection\\best.pt",
+  "dataset_source": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "split": "test",
+  "split_image_count": 754,
+  "ground_truth_total_pills": 8746,
+  "confidence_threshold": 0.50,
+  "input_resolution": "640x640",
+  "post_processing": "Pure RT-DETR (Native Set Prediction)",
+  "detection_metrics": {
+    "AP50": 0.9892,
+    "AP75": 0.9715,
+    "AP50_95": 0.9510,
+    "precision": 0.9682,
+    "recall": 0.9629,
+    "F1": 0.9656
+  },
+  "counting_metrics": {
+    "MAE": 0.27,
+    "RMSE": 0.59,
+    "signed_bias": 0.23,
+    "exact_count_rate_pct": 77.0,
+    "within_one_count_rate_pct": 96.0
+  },
+  "latency": {
+    "mean_gpu_latency_ms": 47.5,
+    "throughput_gpu_fps": 21.05,
+    "mean_cpu_latency_ms": 1347.41
+  },
+  "model_size_mb": 63.15
+}

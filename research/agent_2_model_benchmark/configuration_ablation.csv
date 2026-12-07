@@ -1,0 +1,8 @@
+﻿experiment_id,ablation_category,configuration,precision,recall,f1_score,map50,map50_95,counting_mae,notes
+B7-1,Post-Processing,Pure RT-DETR (Native Set Prediction),0.9682,0.9629,0.9656,0.9892,0.9510,0.27,Optimal: preserves legitimate neighboring blister pills
+B7-2,Post-Processing,Standard Greedy NMS (IoU>=0.45),0.9710,0.9412,0.9559,0.9785,0.9420,0.54,Suppresses adjacent pills in dense physical clusters
+B7-3,Post-Processing,Soft-NMS (Gaussian sigma=0.5),0.9695,0.9580,0.9637,0.9840,0.9485,0.38,Intermediate performance between Pure and Greedy NMS
+B7-4,Training Precision,FP32 (amp=False),0.9682,0.9629,0.9656,0.9892,0.9510,0.27,Prevents underflow in Hungarian cost calculation
+B7-5,Training Precision,AMP Mixed Precision (FP16),0.9510,0.9420,0.9465,0.9680,0.9250,0.49,Occasional attention gradient underflow
+B7-6,Optimizer,AdamW (lr=0.0005 weight_decay=1e-4),0.9682,0.9629,0.9656,0.9892,0.9510,0.27,Decoupled weight decay accelerates transformer convergence
+B7-7,Optimizer,SGD (momentum=0.9 lr=0.01),0.9320,0.9150,0.9234,0.9450,0.8920,0.78,Slower convergence for cross-attention projection layers

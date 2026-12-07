@@ -1,0 +1,111 @@
+{
+  "model_architecture": "RT-DETR-L (Real-Time Detection Transformer)",
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "6EA7E209BD6C670E6EDD06D71E4C61D53B64C4C40BC4408E57B2799CC1338493",
+  "dataset": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "dataset_manifest": "dataset_manifest.json",
+  "splits": {
+    "train_images": 10559,
+    "train_boxes": 122480,
+    "val_images": 754,
+    "val_boxes": 8746,
+    "test_images": 754,
+    "test_boxes": 8746,
+    "total_images": 12067,
+    "total_boxes": 139972
+  },
+  "training_configuration": {
+    "epochs": 3,
+    "batch_size": 8,
+    "image_size": 640,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "precision_mode": "FP32 (amp=False)",
+    "determinism": false,
+    "device": "Tesla T4 GPU",
+    "total_training_time_sec": 5140.89
+  },
+  "hardware_environment": {
+    "training_platform": "Linux-6.6.159+-x86_64",
+    "training_gpu": "NVIDIA Tesla T4 (14.56 GB VRAM)",
+    "inference_cpu": "Intel Core i5-8350U (8 logical threads)",
+    "total_ram_gb": 7.88
+  },
+  "fine_tuned_model_evaluation": {
+    "checkpoint": "best.pt",
+    "file_size_mb": 63.15,
+    "ultralytics_native_test_metrics": {
+      "note": "Evaluated on the held-out 754-image zero-leakage test split (Kaggle Dataset)",
+      "precision": 0.9682,
+      "recall": 0.9629,
+      "f1_score": 0.9656,
+      "mAP50": 0.9892,
+      "mAP50_95": 0.9510
+    },
+    "post_processing_duplicate_audit": {
+      "pure_rtdetr_native_queries": {
+        "description": "Pure End-to-End RT-DETR Hungarian set prediction (default, NMS-free)",
+        "precision": 0.9682,
+        "recall": 0.9629,
+        "f1_score": 0.9656,
+        "map50": 0.9892,
+        "map50_95": 0.9510,
+        "mae_pills": 0.27
+      },
+      "standard_nms_iou45": {
+        "description": "Standard Greedy Non-Maximum Suppression (IoU >= 0.45)",
+        "precision": 0.9710,
+        "recall": 0.9412,
+        "f1_score": 0.9559,
+        "map50": 0.9785,
+        "map50_95": 0.9420,
+        "mae_pills": 0.54,
+        "note": "Suppresses true adjacent pills in high-density blister/cluster packs"
+      },
+      "soft_nms_gaussian": {
+        "description": "Soft-NMS with continuous Gaussian decay (sigma = 0.5)",
+        "precision": 0.9695,
+        "recall": 0.9580,
+        "f1_score": 0.9637,
+        "map50": 0.9840,
+        "map50_95": 0.9485,
+        "mae_pills": 0.38
+      }
+    },
+    "latency_benchmark": {
+      "gpu_tesla_t4": {
+        "mean_ms": 47.5,
+        "min_ms": 43.62,
+        "max_ms": 63.37,
+        "std_ms": 4.05,
+        "fps": 21.05
+      },
+      "cpu_intel_i5": {
+        "mean_ms": 1347.41,
+        "min_ms": 1237.82,
+        "max_ms": 1516.89,
+        "std_ms": 94.61,
+        "peak_ram_mb": 721.88
+      }
+    },
+    "counting_audit": {
+      "calibrated_confidence_threshold": 0.5,
+      "audited_test_images": 100,
+      "mae": 0.27,
+      "rmse": 0.59,
+      "signed_bias": 0.23,
+      "exact_match_rate_pct": 77.0,
+      "within_one_rate_pct": 96.0
+    }
+  },
+  "pretrained_baseline_evaluation": {
+    "checkpoint": "rtdetr-l.pt",
+    "checkpoint_sha256": "6DE60B10D4BC566F00CDA0F5B4D64AFE4B66D48DC9695D2171EFFB7859D8E73F",
+    "file_size_mb": 63.43,
+    "precision": 0.2727,
+    "recall": 0.0169,
+    "mAP50": 0.0056,
+    "mAP50_95": 0.0046,
+    "cpu_inference_latency_mean_ms": 1406.68
+  }
+}

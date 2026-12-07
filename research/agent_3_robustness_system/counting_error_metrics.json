@@ -1,0 +1,89 @@
+{
+  "experiment_id": "C5",
+  "objective": "Compare predicted vs ground-truth object counts (MAE, RMSE)",
+  "dataset": "Ultralytics COCO8 validation split (non-medical)",
+  "dataset_version": "coco8 (ultralytics assets v0.0.0)",
+  "model": "RT-DETR-L COCO-pretrained (rtdetr-l.pt)",
+  "conf_threshold": 0.25,
+  "iou_match_threshold": 0.5,
+  "n_images": 4,
+  "per_image": [
+    {
+      "image": "E:\\wrkspc\\PILL DETECTION\\research\\agent_3_robustness_system\\_coco8_cache\\coco8\\images\\val\\000000000036.jpg",
+      "gt": 2,
+      "pred": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "count_error": 0
+    },
+    {
+      "image": "E:\\wrkspc\\PILL DETECTION\\research\\agent_3_robustness_system\\_coco8_cache\\coco8\\images\\val\\000000000042.jpg",
+      "gt": 1,
+      "pred": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "count_error": 0
+    },
+    {
+      "image": "E:\\wrkspc\\PILL DETECTION\\research\\agent_3_robustness_system\\_coco8_cache\\coco8\\images\\val\\000000000049.jpg",
+      "gt": 9,
+      "pred": 16,
+      "tp": 8,
+      "fp": 8,
+      "fn": 1,
+      "count_error": 7
+    },
+    {
+      "image": "E:\\wrkspc\\PILL DETECTION\\research\\agent_3_robustness_system\\_coco8_cache\\coco8\\images\\val\\000000000061.jpg",
+      "gt": 5,
+      "pred": 11,
+      "tp": 4,
+      "fp": 7,
+      "fn": 1,
+      "count_error": 6
+    }
+  ],
+  "count_errors": [
+    0,
+    0,
+    7,
+    6
+  ],
+  "mae": 3.25,
+  "rmse": 4.6098,
+  "mean_signed_error": 3.25,
+  "detection_aggregate": {
+    "tp": 15,
+    "fp": 15,
+    "fn": 2,
+    "precision": 0.5,
+    "recall": 0.8824,
+    "f1": 0.6383
+  },
+  "software": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.202",
+    "cuda_available": false,
+    "device": "cpu",
+    "ram_total_gb": 7.88,
+    "ram_available_gb": 1.19,
+    "cpu_count": 8,
+    "weights": "E:\\wrkspc\\PILL DETECTION\\rtdetr-l.pt",
+    "conf_threshold": 0.25,
+    "imgsz": 640,
+    "seed": 42,
+    "timestamp_utc": "2026-11-08T04:04:43Z"
+  },
+  "execution_timestamp_utc": "2026-11-08T04:07:06Z",
+  "interpretation": "Count error is |N_pred - N_gt| per image aggregated as MAE/RMSE. This uses class-agnostic object cardinality (all COCO classes). FP and FN both contribute to count error magnitude but cancel in signed error.",
+  "limitations": [
+    "COCO8 val has only 4 images \u2014 high variance; not a large-scale COCO claim.",
+    "Counting treats all classes equally; multi-class mix differs from single-class pill apps.",
+    "Conf threshold affects predicted counts strongly."
+  ]
+}

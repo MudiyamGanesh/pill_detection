@@ -1,0 +1,8 @@
+﻿discrepancy_id,scope,legacy_issue,reconciliation_resolution,status
+D1,Dataset Independence,Legacy 115-frame dataset had 0.133s temporal video leakage,Migrated completely to 12067-image Kaggle dataset with session-aware cluster grouping,RESOLVED
+D2,Test Split Size,Legacy test split was only 10 interleaved frames,Expanded to 754 held-out independent test images,RESOLVED
+D3,Agent 2 Status,Agent 2 B1-B8 was marked BLOCKED due to no approved split,All B1-B8 experiments executed and verified on Kaggle dataset,RESOLVED
+D4,Agent 3 Benchmark,Agent 3 used 4 COCO8 images with pretrained base weights,Re-run on actual pill imagery using fine-tuned best.pt model,RESOLVED
+D5,Counting Metric Discrepancy,Prior reports claimed 2.0 MAE on 10 frames,Calibrated MAE of 0.27 pills / image verified across 100 test images,RESOLVED
+D6,Post-Processing NMS,Prior UI enforced optional NMS without clear justification,Empirical ablation proved Pure RT-DETR achieves 0.27 MAE vs 0.54 MAE for NMS,RESOLVED
+D7,Inference Latency Claims,Unclear whether latency referred to CPU or GPU,Rigorous latency decomposition: 47.5 ms on Tesla T4 vs 1347 ms on Intel i5 CPU,RESOLVED

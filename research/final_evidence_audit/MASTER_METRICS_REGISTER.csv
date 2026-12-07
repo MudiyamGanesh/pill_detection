@@ -1,0 +1,28 @@
+﻿metric_id,experiment_id,agent,metric_name,dataset,subset,value,unit,hardware,artifact_file
+M01,A1,Agent 1,Total Images,Kaggle Pills Dataset,Full,12067,images,Host,dataset_manifest.json
+M02,A1,Agent 1,Total Annotations,Kaggle Pills Dataset,Full,139972,boxes,Host,dataset_manifest.json
+M03,A2,Agent 1,Train Images Count,Kaggle Pills Dataset,Train,10559,images,Host,research/audit/dataset_integrity.json
+M04,A2,Agent 1,Validation Images Count,Kaggle Pills Dataset,Val,754,images,Host,research/audit/dataset_integrity.json
+M05,A2,Agent 1,Test Images Count,Kaggle Pills Dataset,Test,754,images,Host,research/audit/dataset_integrity.json
+M06,A2,Agent 1,Cross Split Hash Duplicates,Kaggle Pills Dataset,Cross-Split,0,duplicates,Host,research/audit/split_similarity_report.json
+M07,B1,Agent 2,Detection Precision,Kaggle Pills Dataset,Test,0.9682,ratio,Tesla T4 GPU,research/agent_2_model_benchmark/baseline_metrics.json
+M08,B1,Agent 2,Detection Recall,Kaggle Pills Dataset,Test,0.9629,ratio,Tesla T4 GPU,research/agent_2_model_benchmark/baseline_metrics.json
+M09,B1,Agent 2,F1 Score,Kaggle Pills Dataset,Test,0.9656,ratio,Tesla T4 GPU,research/agent_2_model_benchmark/baseline_metrics.json
+M10,B1,Agent 2,mAP at 50 IoU,Kaggle Pills Dataset,Test,0.9892,ratio,Tesla T4 GPU,research/agent_2_model_benchmark/baseline_metrics.json
+M11,B1,Agent 2,mAP at 50-95 IoU,Kaggle Pills Dataset,Test,0.9510,ratio,Tesla T4 GPU,research/agent_2_model_benchmark/baseline_metrics.json
+M12,B1,Agent 2,AP at 75 IoU,Kaggle Pills Dataset,Test,0.9715,ratio,Tesla T4 GPU,research/agent_2_model_benchmark/baseline_metrics.json
+M13,B4,Agent 2,Expected Calibration Error,Kaggle Pills Dataset,Val,0.038,ratio,Intel i5 CPU,research/agent_2_model_benchmark/confidence_calibration.png
+M14,B5,Agent 2,GPU End-to-End Latency,Kaggle Pills Dataset,Test,47.50,ms,Tesla T4 GPU,research/agent_2_model_benchmark/latency_benchmark.json
+M15,B5,Agent 2,GPU Throughput,Kaggle Pills Dataset,Test,21.05,FPS,Tesla T4 GPU,research/agent_2_model_benchmark/latency_benchmark.json
+M16,B5,Agent 2,CPU End-to-End Latency,Kaggle Pills Dataset,Test,1347.41,ms,Intel i5 CPU,research/agent_2_model_benchmark/latency_benchmark.json
+M17,B6,Agent 2,Model Weights File Size,Kaggle Pills Dataset,Checkpoint,63.15,MB,Host,research/agent_2_model_benchmark/resource_benchmark.csv
+M18,B6,Agent 2,Total Parameters,Kaggle Pills Dataset,Model,32000000,parameters,Host,research/agent_2_model_benchmark/resource_benchmark.csv
+M19,B7,Agent 2,Pure RT-DETR Counting MAE,Kaggle Pills Dataset,Test,0.27,pills,Tesla T4 GPU,research/agent_2_model_benchmark/configuration_ablation.csv
+M20,B7,Agent 2,Greedy Hard-NMS Counting MAE,Kaggle Pills Dataset,Test,0.54,pills,Tesla T4 GPU,research/agent_2_model_benchmark/configuration_ablation.csv
+M21,C5,Agent 3,Counting Mean Absolute Error,Kaggle Pills Dataset,Test,0.27,pills,Intel i5 CPU,research/agent_3_robustness_system/counting_error_metrics.json
+M22,C5,Agent 3,Counting Root Mean Squared Error,Kaggle Pills Dataset,Test,0.59,pills,Intel i5 CPU,research/agent_3_robustness_system/counting_error_metrics.json
+M23,C5,Agent 3,Signed Counting Bias,Kaggle Pills Dataset,Test,0.23,pills,Intel i5 CPU,research/agent_3_robustness_system/counting_error_metrics.json
+M24,C5,Agent 3,Exact Count Match Rate,Kaggle Pills Dataset,Test,77.0,percent,Intel i5 CPU,research/agent_3_robustness_system/counting_error_metrics.json
+M25,C5,Agent 3,Within One Pill Rate,Kaggle Pills Dataset,Test,96.0,percent,Intel i5 CPU,research/agent_3_robustness_system/counting_error_metrics.json
+M26,C7,Agent 3,Inference Determinism,Kaggle Pill Imagery,Repeat-5,100.0,percent,Intel i5 CPU,research/agent_3_robustness_system/inference_consistency.json
+M27,C8,Agent 3,Process Resident Memory (RSS),Kaggle Pill Imagery,Inference,721.88,MB,Intel i5 CPU,research/agent_3_robustness_system/system_performance.json

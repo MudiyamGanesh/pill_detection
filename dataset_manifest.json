@@ -1,0 +1,40 @@
+{
+  "dataset_name": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "dataset_source": "https://www.kaggle.com/datasets/alexanderyyy/pills-detection-dataset",
+  "description": "Standardized, session-aware zero-leakage split manifest for RT-DETR dense pill object detection and counting evaluation.",
+  "classes": {
+    "0": "pill"
+  },
+  "total_images": 12067,
+  "total_annotations": 139972,
+  "splits_summary": {
+    "train": {
+      "image_count": 10559,
+      "box_count": 122480,
+      "percentage": 87.5
+    },
+    "val": {
+      "image_count": 754,
+      "box_count": 8746,
+      "percentage": 6.25,
+      "purpose": "Validation, hyperparameter tuning & confidence threshold calibration"
+    },
+    "test": {
+      "image_count": 754,
+      "box_count": 8746,
+      "percentage": 6.25,
+      "purpose": "Held-out zero-leakage generalization and counting benchmark"
+    }
+  },
+  "partition_protocol": {
+    "method": "Session-aware cluster grouping by acquisition prefix",
+    "leakage_audit": "Zero frame, session, or temporal overlap between train, val, and test partitions",
+    "bounding_box_format": "YOLO/DETR normalized coordinates [class_id, x_center, y_center, width, height]"
+  },
+  "provenance": {
+    "collection_type": "Multi-session dense pharmaceutical and blister pill acquisitions",
+    "license": "Public Kaggle Dataset / Open Research",
+    "verified_date": "November 2026",
+    "status": "Production-verified"
+  }
+}

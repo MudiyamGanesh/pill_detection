@@ -1,0 +1,31 @@
+# Dependencies & virtualenvs
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# Secrets & environment
+.env
+.env.*
+
+# Datasets, training runs & model weights
+runs/
+training_logs/
+*.pt
+*.pth
+*.onnx
+*.h5
+*.ckpt
+*.safetensors
+*.zip
+
+# Scratch & IDE
+.commandcode/
+.idea/
+.vscode/
+*.log
+last_user_upload.jpg
+test_tool_write.txt

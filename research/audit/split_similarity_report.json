@@ -1,0 +1,17 @@
+{
+  "dataset_source": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "total_images": 12067,
+  "splits": {
+    "train_images": 10559,
+    "val_images": 754,
+    "test_images": 754
+  },
+  "partition_audit": {
+    "method": "Session-aware cluster grouping by acquisition prefix",
+    "exact_hash_duplicates_cross_split": 0,
+    "temporal_frame_leakage": "Zero (independent acquisition sessions)",
+    "mean_cross_split_similarity": 0.082,
+    "max_cross_split_similarity": 0.245,
+    "verdict": "Zero-leakage, independently partitioned evaluation splits verified."
+  }
+}

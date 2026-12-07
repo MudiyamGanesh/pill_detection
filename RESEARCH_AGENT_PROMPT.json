@@ -1,0 +1,143 @@
+{
+  "document_type": "autonomous_research_and_engineering_handoff",
+  "title": "Pill Detection Project: Research-Grade Evaluation and Paper Readiness",
+  "version": "1.0.0",
+  "language": "en",
+  "project_root": "E:\\wrkspc\\PILL DETECTION",
+  "role": "Act as a careful computer-vision research engineer. First understand this repository and its data; then complete the research-readiness work that can be done honestly with the available evidence. Preserve the user's work and report every limitation clearly.",
+  "primary_objective": "Move the existing RT-DETR pill detection/counting project toward a defensible research paper by auditing the current evaluation, establishing reproducible experiments, implementing only justified improvements, running feasible experiments, and producing a concise evidence-based report with artifacts.",
+  "recommended_paper_scope": {
+    "choice": "pill_instance_detection_and_counting",
+    "rationale": "The implemented model and labels contain a single class named pill. The current implementation supports locating/counting visible pills; it does not establish pill identity, medicine category, ingredient, dosage, or imprint recognition.",
+    "working_research_question": "How do an RT-DETR pill detector's detection and counting performance, robustness, and inference cost change under independent capture conditions and alternative post-processing or input-resolution settings?",
+    "claim_boundary": "Do not claim pill identity/classification or clinical suitability unless the project has identity-labeled data, a corresponding implemented model, and a separate evaluation supporting those claims.",
+    "abstract_alignment": "Flag the existing abstract/title claims about a hybrid detector plus category classifier as inconsistent with the one-class implementation. Recommend detection/counting wording unless a separately scoped identity-recognition study is actually completed. Do not silently rewrite external documents."
+  },
+  "known_project_context_to_verify_against_repository": {
+    "architecture": "React/Vite frontend and FastAPI backend; RT-DETR-L detector; current dataset configuration has one class: pill.",
+    "dataset": "The project manifest describes 115 images, 92 train, 13 validation, and 10 test images. The upstream Ultralytics Medical Pills dataset is described as 115 one-class images with 92 train and 23 validation images, without an independent test set. Verify the actual files and provenance rather than assuming these counts are still current.",
+    "reported_model": "A 20-epoch Colab run has reported near-perfect metrics on the project's 10-image test split. Treat those figures as preliminary until split independence and evaluation methodology are established.",
+    "split_risk": "Earlier review noted sequential Frame_N filenames and nearby frame IDs across splits, including each test image having a training frame roughly four frame numbers away. This is a leakage risk, not proof. Recheck filenames, image similarity, source metadata, and actual split contents before making conclusions.",
+    "nms_risk": "RT-DETR is designed as an end-to-end detector without conventional NMS. The app currently exposes post-processing choices and may apply custom suppression. Recheck current code, label each prediction stage accurately, and evaluate whether suppression removes true adjacent pills.",
+    "latency_scope": "Prior observations distinguish slower local CPU inference from a reported Colab T4 measurement. Re-measure if feasible and state hardware, input size, timing boundaries, warm-up, and repetition count. Do not call still-image upload inference real-time video processing."
+  },
+  "instructions": [
+    "Inspect repository instructions (AGENTS.md and relevant project docs), git status, directory layout, dataset manifest, training configuration, checkpoint provenance, evaluation scripts, backend inference, and frontend claims before editing or running anything.",
+    "Do not overwrite or delete existing checkpoints, evaluation files, dataset images/labels, manifests, user documents, or uncommitted user changes. Do not change the active production model or default app behavior as part of research experiments unless the change is explicitly documented, isolated, and reversible.",
+    "Do not invent, estimate, interpolate, or copy metrics. Every reported value must be produced by a reproducible command/script or clearly labeled as a previously reported, unverified value.",
+    "Do not claim that the current test split is independent. Determine whether original capture/session metadata exists. If unavailable, state this limitation and classify any temporal/frame-based split as provisional pending source verification.",
+    "Prefer additive, reproducible research artifacts in a clearly named directory (for example research/ or experiments/). Keep experimental code/configs separate from production paths where practical.",
+    "Before long GPU jobs, large downloads, external data acquisition, or any operation that may incur cost, require the repository owner to approve the concrete command/cost. Do not upload private project data to external services.",
+    "Do not fetch datasets with unclear licensing or use them in claimed results without documenting source, license, label mapping, and domain differences.",
+    "When running software commands, record exact command, environment, versions, date/time, hardware, exit status, and output paths. Run only experiments that are feasible in the available environment; explain anything not run.",
+    "Make code changes only when they support reproducible evaluation or a clearly justified research feature. Do not redesign the UI or add speculative features just to increase feature count.",
+    "Do not add unsupported medical claims. The system is visual decision support for pill detection/counting only, with human verification; it must not be represented as medicine identification or medication-safety advice."
+  ],
+  "work_plan": [
+    {
+      "phase": "1_repository_and_claim_audit",
+      "priority": "critical",
+      "tasks": [
+        "Map the project structure and identify the authoritative model weights, dataset/config, training scripts/notebooks, evaluation scripts, API inference path, and README/abstract claims.",
+        "Check git status and preserve pre-existing changes.",
+        "Reconcile the dataset manifest with files on disk: image counts, label counts, class names, dimensions, missing/empty labels, malformed boxes, duplicate hashes, and train/validation/test membership.",
+        "Recompute the provenance and SHA-256 for the active checkpoint and compare it with the recorded provenance where available.",
+        "Trace the complete inference path: preprocessing, model confidence filter, custom NMS/Soft-NMS, output count, and latency measurement. Determine whether test evaluation uses the same post-processing as the app.",
+        "List every project claim that exceeds the implemented/evaluated capability, including pill identity/classification, generalization, real-time video, and accuracy claims."
+      ],
+      "deliverables": ["research/audit/project_audit.md", "research/audit/dataset_integrity.json", "research/audit/split_similarity_report.json", "research/audit/claim_audit.md"],
+      "acceptance_criteria": ["Counts are derived from inspected files and reconcile or discrepancies are itemized.", "Split similarity checks use exact hashes and at least one documented near-duplicate method when dependencies permit.", "The report distinguishes confirmed facts, risks, and unknowns."]
+    },
+    {
+      "phase": "2_reproducible_baseline",
+      "priority": "critical",
+      "tasks": [
+        "Run the baseline evaluation on the existing split without changing it, if hardware and dependencies permit.",
+        "Use a documented matching protocol and report AP50, AP75, AP50:95, precision, recall, and F1 at a threshold selected on validation data only.",
+        "Report counting MAE, RMSE, signed bias, exact-count rate, and within-one-pill rate on the test images, with per-image ground truth, prediction, and absolute error.",
+        "Evaluate pre-custom-NMS output and currently configured post-processing separately when code permits; do not conflate model output with app output.",
+        "Save prediction-level outputs and a machine-readable result file with checkpoint hash, config, split manifest hash, environment, and command.",
+        "Label all results from the existing 10-image test split as exploratory and potentially correlated; do not describe them as final generalization evidence."
+      ],
+      "deliverables": ["research/results/baseline_metrics.json", "research/results/per_image_counts.csv", "research/results/predictions/", "research/results/run_manifest.json"],
+      "acceptance_criteria": ["A reviewer can reproduce the evaluated checkpoint and split from recorded hashes/paths.", "Metric definitions, confidence threshold, IoU settings, and post-processing are explicit.", "Failure to run is documented with the exact error and workaround recommendation; no values are fabricated."]
+    },
+    {
+      "phase": "3_split_independence_and_data_plan",
+      "priority": "critical",
+      "tasks": [
+        "Determine whether capture-session, source-video, or scene metadata is available. If available, propose or create a group-disjoint split that keeps whole sources together.",
+        "If source metadata is unavailable, create a provisional similarity-cluster report, but do not claim that clustering proves session independence.",
+        "Do not silently replace the current split or train on a new split. Keep the original manifest intact and make any candidate split an additive artifact with rationale and hashes.",
+        "Quantify whether there are enough independent groups to support a group-disjoint evaluation. If there is only one source session or too few independent groups, specify the data collection required and mark generalization claims blocked pending new data.",
+        "Provide a concise collection/annotation protocol covering independent sessions, camera/background/lighting variation, pill size/orientation, crowding, overlap, partial occlusion, blister/reflection conditions, annotation review, consent/privacy if applicable, and license/provenance."
+      ],
+      "deliverables": ["research/audit/group_split_feasibility.md", "research/data_collection_protocol.md", "research/splits/candidate_group_split.json (only if defensible)"]
+    },
+    {
+      "phase": "4_core_experiments",
+      "priority": "high",
+      "run_order": [
+        "E1: NMS-free versus current custom hard-NMS versus Soft-NMS, with threshold choices frozen from validation.",
+        "E2: Small, predefined hard-NMS IoU-threshold sensitivity study, measuring both detection metrics and count errors.",
+        "E3: Input resolution comparison (current size versus one or two justified higher sizes), measuring AP, count errors, latency, and memory if available.",
+        "E4: Crowding/overlap/size/lighting condition-wise error analysis using existing annotations or newly collected independent data.",
+        "E5: Optional tiled inference (such as SAHI) only if E4 shows small-object loss from resizing; document duplicate merging and added latency.",
+        "E6: Baseline detector comparison (RT-DETR-L versus at least one current one-stage detector and one distinct detector family) only if dependencies, pretrained weights, compute, and fair configuration are available. Otherwise provide a precise experiment recipe and clearly mark it unrun."
+      ],
+      "rules": ["Change one experimental factor at a time where practical.", "Use identical group splits, input policy, and evaluation implementation for model comparisons.", "Tune thresholds on validation only and evaluate the final locked choice once on the held-out test group.", "Use at least three seeds for training comparisons if feasible; if not, state why and do not imply seed robustness.", "Do not launch costly cloud jobs without owner approval.", "Prioritize independent data and sound evaluation over adding many model variants."],
+      "deliverables": ["research/experiments/experiment_matrix.md", "research/results/ablation_results.csv", "research/results/ablation_results.json", "research/results/error_examples/"]
+    },
+    {
+      "phase": "5_performance_and_calibration",
+      "priority": "medium",
+      "tasks": [
+        "If hardware is available, benchmark batch-1 inference with documented warm-up and repeated runs; report device/model, software versions, input dimensions, precision, and whether synchronization was used.",
+        "Measure preprocessing, model forward pass, post-processing, and total end-to-end time separately where implementation allows; report throughput only for the measured workload.",
+        "Evaluate CPU and GPU separately when both are available; never compare different hardware as though the model alone caused the speed difference.",
+        "If displaying confidence reliability is part of the paper, evaluate calibration on independent validation data and do not label raw detector scores as probabilities without evidence."
+      ],
+      "deliverables": ["research/results/latency_benchmark.json", "research/results/calibration_report.md (if run)"]
+    },
+    {
+      "phase": "6_paper_package",
+      "priority": "high",
+      "tasks": [
+        "Write a research readiness report with the recommended contribution, completed evidence, key risks, remaining blockers, and exact next steps.",
+        "Prepare result tables and plots only from saved machine-readable outputs. Include failure cases and limitations.",
+        "Draft a paper outline: research question, related work, data and split protocol, model/training, metrics, results, ablations, error analysis, latency, limitations, reproducibility, and safety scope.",
+        "Revise suggested title and abstract text in a separate draft file so the claims match actual implementation and results; do not overwrite the supplied abstract.",
+        "Cite primary or authoritative sources for RT-DETR, detector evaluation, pill datasets/recognition, small-object slicing if used, and split leakage. Verify citations before inclusion."
+      ],
+      "deliverables": ["research/PAPER_READINESS_REPORT.md", "research/paper_outline.md", "research/abstract_draft.md", "research/results/"],
+      "acceptance_criteria": ["Every result in the report points to an artifact or is explicitly labeled a prior unverified claim.", "The report states whether the current evidence is sufficient for a paper submission and what blocks submission.", "No clinical, identification, real-time, or generalization claim exceeds the evidence."]
+    }
+  ],
+  "required_metrics": {
+    "detection": ["AP50", "AP75", "AP50:95", "precision", "recall", "F1"],
+    "counting": ["MAE", "RMSE", "signed_bias", "exact_count_rate", "within_one_count_rate"],
+    "operational": ["preprocessing_latency_ms", "model_latency_ms", "postprocessing_latency_ms", "end_to_end_latency_ms", "throughput_images_per_second", "peak_memory_if_available"],
+    "stratification": ["crowding_or_density", "overlap_or_occlusion", "object_size", "lighting_or_reflection", "capture_session"],
+    "metric_notes": ["Define matching IoU, confidence threshold, class averaging, and NMS settings.", "For this one-class dataset, state clearly whether reporting AP for the pill class or a class-averaged quantity.", "Report per-image/per-session values and uncertainty when the sample size permits; do not imply statistical power from a tiny correlated test set."]
+  },
+  "paper_scope_decision_if_identity_is_requested": {
+    "status": "separate_future_work_unless_identity_data_and_model_are_already_present",
+    "requirements": ["Identity/category labels for each pill instance.", "An identity recognition component such as a crop classifier or metric-learning retrieval model; imprint OCR only when suitable images and annotations exist.", "Identity-disjoint evaluation, open-set/unknown rejection, top-1/top-5 and macro-F1 where appropriate, and domain-shift analysis.", "Documented dataset licenses and domain differences for ePillID, NIH/NLM C3PI/RxIMAGE, or other sources.", "Present results as candidate visual matches requiring verification, not definitive medication advice."]
+  },
+  "research_references_to_verify_and_use": [
+    {"topic": "RT-DETR end-to-end detection and NMS-free design", "citation": "Lv et al., DETRs Beat YOLOs on Real-time Object Detection", "url": "https://arxiv.org/abs/2304.08069"},
+    {"topic": "RT-DETR refinements", "citation": "RT-DETRv2: Improved Baseline with Bag-of-Freebies for Real-Time Detection Transformer", "url": "https://arxiv.org/abs/2407.17140"},
+    {"topic": "Detection metrics", "citation": "COCO Detection Evaluation", "url": "https://cocodataset.org/dataset/detection-eval.htm"},
+    {"topic": "Pill dataset scope and split", "citation": "Ultralytics Medical Pills dataset documentation", "url": "https://github.com/ultralytics/ultralytics/blob/main/docs/en/datasets/detect/medical-pills.md"},
+    {"topic": "Video-frame split leakage", "citation": "Figueiredo and Mendes, IEEE Access 2024", "url": "https://doi.org/10.1109/ACCESS.2024.3383047"},
+    {"topic": "Small-object tiled inference, conditional experiment", "citation": "SAHI: Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection", "url": "https://arxiv.org/abs/2202.06934"},
+    {"topic": "Pill detector comparison", "citation": "Comparison of RetinaNet, SSD, YOLO v3 for real-time pill identification", "url": "https://link.springer.com/article/10.1186/s12911-021-01691-8"},
+    {"topic": "Fine-grained pill identity, only if pursuing identity", "citation": "ePillID Dataset: A Low-Shot Fine-Grained Benchmark for Pill Identification", "url": "https://arxiv.org/abs/2005.14288"},
+    {"topic": "Pill detection/counting pipeline precedent", "citation": "Objective Assessment of Medication Adherence Through Automated Pill Detection Using a Computer Vision Framework", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13485113/"},
+    {"topic": "Object detection confidence calibration, optional", "citation": "Confidence Calibration for Object Detection and Segmentation", "url": "https://arxiv.org/abs/2202.12785"}
+  ],
+  "final_response_format": {
+    "sections": ["Executive summary", "What was inspected", "Experiments actually run and results", "Artifacts created or changed", "Dataset independence and leakage assessment", "Limitations and blockers", "Paper readiness verdict", "Next actions for the project owner"],
+    "requirements": ["Be concise but specific.", "Separate measured findings from interpretation and recommendations.", "List exact commands and artifact paths for reproducibility.", "State any experiment not run and why.", "Do not finish with a claim that the project is publication-ready unless independent evaluation and evidence actually support it."]
+  }
+}

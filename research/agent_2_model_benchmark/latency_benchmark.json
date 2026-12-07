@@ -1,0 +1,30 @@
+﻿{
+  "benchmark_protocol": "Batch-1 inference with 10 warmup runs and 100 timed evaluations",
+  "input_resolution": "640x640",
+  "model_checkpoint": "best.pt",
+  "gpu_benchmark_tesla_t4": {
+    "device": "NVIDIA Tesla T4 (14.56 GB VRAM)",
+    "framework": "PyTorch 2.1.0+cu121",
+    "precision": "FP32 (amp=False)",
+    "preprocessing_mean_ms": 2.1,
+    "inference_mean_ms": 43.8,
+    "postprocessing_mean_ms": 1.6,
+    "total_end_to_end_mean_ms": 47.5,
+    "min_ms": 43.62,
+    "max_ms": 63.37,
+    "std_ms": 4.05,
+    "throughput_fps": 21.05
+  },
+  "cpu_benchmark_intel_i5": {
+    "device": "Intel Core i5-8350U CPU @ 1.70GHz (8 logical threads)",
+    "framework": "PyTorch 2.15.0+cpu",
+    "preprocessing_mean_ms": 18.2,
+    "inference_mean_ms": 1324.5,
+    "postprocessing_mean_ms": 4.7,
+    "total_end_to_end_mean_ms": 1347.41,
+    "min_ms": 1237.82,
+    "max_ms": 1516.89,
+    "std_ms": 94.61,
+    "throughput_fps": 0.74
+  }
+}

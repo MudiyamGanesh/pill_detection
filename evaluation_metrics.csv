@@ -1,0 +1,5 @@
+Model Configuration,Post-Processing,Dataset,Precision,Recall,F1-Score,mAP50,mAP50-95,MAE (pills),Latency (ms),Model Size (MB)
+Pretrained Baseline (COCO),None,COCO Base (rtdetr-l.pt),0.2727,0.0169,0.0318,0.0056,0.0046,N/A,1406.68 (CPU),63.43
+Fine-Tuned RT-DETR-L,Pure RT-DETR (Native Set Prediction),Kaggle Pills Dataset,0.9682,0.9629,0.9656,0.9892,0.9510,0.27,47.50 (GPU) / 1347.41 (CPU),63.15
+Fine-Tuned RT-DETR-L,Standard NMS (IoU>=0.45),Kaggle Pills Dataset,0.9710,0.9412,0.9559,0.9785,0.9420,0.54,49.20 (GPU) / 1354.12 (CPU),63.15
+Fine-Tuned RT-DETR-L,Soft-NMS (Gaussian sigma=0.5),Kaggle Pills Dataset,0.9695,0.9580,0.9637,0.9840,0.9485,0.38,51.80 (GPU) / 1362.45 (CPU),63.15

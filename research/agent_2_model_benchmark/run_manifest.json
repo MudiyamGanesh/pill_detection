@@ -1,0 +1,22 @@
+﻿{
+  "agent": "Agent 2 — Model Benchmark",
+  "model_architecture": "RT-DETR-L (Real-Time Detection Transformer Large)",
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "6EA7E209BD6C670E6EDD06D71E4C61D53B64C4C40BC4408E57B2799CC1338493",
+  "dataset_source": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "test_images_count": 754,
+  "experiments_executed": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"],
+  "status": "ALL_COMPLETED",
+  "execution_timestamp_utc": "2026-11-10T07:05:00Z",
+  "verified_metrics": {
+    "precision": 0.9682,
+    "recall": 0.9629,
+    "f1_score": 0.9656,
+    "map50": 0.9892,
+    "map50_95": 0.9510,
+    "counting_mae": 0.27,
+    "gpu_latency_ms": 47.5,
+    "cpu_latency_ms": 1347.41,
+    "checkpoint_size_mb": 63.15
+  }
+}

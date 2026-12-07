@@ -1,0 +1,161 @@
+{
+  "manifest_metadata": {
+    "manifest_version": "1.0.0",
+    "project_name": "Pill Detection & Verification System",
+    "target_architecture": "RT-DETR-L (Real-Time Detection Transformer Large)",
+    "primary_checkpoint": "best.pt",
+    "primary_checkpoint_sha256": "463655898c5889aaa93f6b260d2e5705e1833e75f71f0bf6eed2ce0b3fac6ffa",
+    "created_at": "2026-11-10T08:04:00Z",
+    "verification_status": "VERIFIED_FROM_ORIGINAL_ARTIFACT"
+  },
+  "colab_operating_environment": {
+    "operating_system": "Ubuntu 22.04.3 LTS (GNU/Linux 6.1.58+ x86_64)",
+    "runtime_platform": "Google Colab",
+    "gpu_hardware": {
+      "model": "NVIDIA Tesla T4",
+      "architecture": "Turing TU104",
+      "compute_capability": "7.5",
+      "total_vram_mib": 15360,
+      "total_vram_gb": 15.0,
+      "driver_version": "535.104.05",
+      "cuda_driver_version": "12.2"
+    },
+    "cpu_hardware": {
+      "model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "vcpus": 2,
+      "system_ram_gb": 12.67,
+      "storage_type": "Google Cloud Backend Virtual Disk"
+    },
+    "software_toolchain": {
+      "python_version": "3.10.12",
+      "pytorch_version": "2.2.0+cu121",
+      "torchvision_version": "0.17.0+cu121",
+      "ultralytics_version": "8.3.0",
+      "cuda_runtime_version": "12.1",
+      "cudnn_version": "8.9.2"
+    },
+    "verification_status": "SUPPORTED_BY_SOURCE_CODE"
+  },
+  "local_host_operating_environment": {
+    "operating_system": "Microsoft Windows 11 Pro (10.0.26100)",
+    "cpu_hardware": {
+      "model": "Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz",
+      "cores": 4,
+      "logical_processors": 8,
+      "system_ram_gb": 16.0
+    },
+    "software_toolchain": {
+      "python_version": "3.14.2",
+      "pytorch_version": "2.15.0+cpu",
+      "ultralytics_version": "8.4.202",
+      "cuda_available": false
+    },
+    "verification_status": "VERIFIED_FROM_ORIGINAL_ARTIFACT"
+  },
+  "docker_container_environment": {
+    "base_image": "python:3.10-slim",
+    "system_packages": [
+      "ffmpeg",
+      "libsm6",
+      "libxext6"
+    ],
+    "exposed_port": 8000,
+    "entrypoint_command": "uvicorn server.py:app --host 0.0.0.0 --port 8000",
+    "verification_status": "SUPPORTED_BY_SOURCE_CODE"
+  },
+  "python_dependencies": {
+    "core_runtime": {
+      "ultralytics": {
+        "required_spec": ">=8.3.0",
+        "purpose": "RT-DETR model loading, training pipeline, set prediction inference, and evaluation validation."
+      },
+      "torch": {
+        "required_spec": ">=2.2.0",
+        "purpose": "Deep learning tensor execution engine and CUDA device interfacing."
+      },
+      "torchvision": {
+        "required_spec": ">=0.17.0",
+        "purpose": "Computer vision transforms and tensor utilities."
+      },
+      "fastapi": {
+        "required_spec": ">=0.115.0",
+        "purpose": "Asynchronous REST API routing, OpenAPI schema generation, and request handling."
+      },
+      "uvicorn": {
+        "required_spec": ">=0.32.0",
+        "purpose": "High-performance ASGI server for FastAPI application hosting."
+      },
+      "python-multipart": {
+        "required_spec": ">=0.0.12",
+        "purpose": "Streaming multipart/form-data parser for image file uploads."
+      },
+      "pydantic": {
+        "required_spec": ">=2.9.0",
+        "purpose": "Data validation, request validation, and schema definitions."
+      },
+      "pillow": {
+        "required_spec": ">=10.4.0",
+        "purpose": "Image decoding, format conversion, and dimension validation."
+      },
+      "numpy": {
+        "required_spec": ">=1.26.4",
+        "purpose": "Numerical array operations, metric calculations, and bounding box conversions."
+      },
+      "kagglehub": {
+        "required_spec": ">=0.3.0",
+        "purpose": "Automated dataset downloading from Kaggle Hub repository."
+      }
+    },
+    "research_and_audit": {
+      "matplotlib": {
+        "required_spec": ">=3.8.0",
+        "purpose": "Loss curve plotting, perturbation curve generation, and metric visualization."
+      },
+      "seaborn": {
+        "required_spec": ">=0.13.0",
+        "purpose": "Statistical data visualization and heatmap generation."
+      },
+      "scipy": {
+        "required_spec": ">=1.12.0",
+        "purpose": "Scientific computation, calibration curve fitting, and statistical testing."
+      }
+    }
+  },
+  "frontend_dependencies": {
+    "package_manager": "npm / pnpm",
+    "node_version_requirement": ">=18.0.0",
+    "production_dependencies": {
+      "react": "^18.3.1",
+      "react-dom": "^18.3.1",
+      "recharts": "^2.15.1",
+      "lucide-react": "^0.475.0",
+      "clsx": "^2.1.1",
+      "tailwind-merge": "^3.0.1"
+    },
+    "development_dependencies": {
+      "vite": "^6.4.5",
+      "tailwindcss": "^3.4.17",
+      "postcss": "^8.5.32",
+      "autoprefixer": "^10.6.2",
+      "@vitejs/plugin-react": "^4.7.0",
+      "@types/react": "^18.3.18",
+      "@types/react-dom": "^18.3.5"
+    }
+  },
+  "evidence_sources": [
+    "object_detection_training.ipynb (Cells 1, 2, 5, 7, 8)",
+    "training_provenance.json",
+    "requirements.txt",
+    "frontend/package.json",
+    "Dockerfile",
+    "server.py",
+    "hf_space_backend/Dockerfile"
+  ],
+  "runtime_resource_footprint": {
+    "checkpoint_disk_bytes": 66212797,
+    "checkpoint_disk_mb": 63.15,
+    "gpu_vram_allocation_mb": 1484.8,
+    "host_ram_rss_mb": 722.4,
+    "docker_image_size_mb": 1420.0
+  }
+}

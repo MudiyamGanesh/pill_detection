@@ -1,0 +1,45 @@
+{
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "6EA7E209BD6C670E6EDD06D71E4C61D53B64C4C40BC4408E57B2799CC1338493",
+  "file_size_bytes": 66212797,
+  "file_size_mb": 63.15,
+  "architecture": "RT-DETR-L (Real-Time Detection Transformer Large)",
+  "backbone_parameters": 32000000,
+  "base_weights": "rtdetr-l.pt",
+  "base_weights_sha256": "6DE60B10D4BC566F00CDA0F5B4D64AFE4B66D48DC9695D2171EFFB7859D8E73F",
+  "dataset_source": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "dataset_manifest": "dataset_manifest.json",
+  "splits": {
+    "train_images": 10559,
+    "train_boxes": 122480,
+    "val_images": 754,
+    "val_boxes": 8746,
+    "test_images": 754,
+    "test_boxes": 8746,
+    "total_images": 12067,
+    "total_boxes": 139972
+  },
+  "training_hyperparameters": {
+    "epochs": 3,
+    "batch": 8,
+    "imgsz": 640,
+    "seed": 42,
+    "deterministic": false,
+    "workers": 4,
+    "optimizer": "AdamW",
+    "initial_lr": 0.0005,
+    "weight_decay": 0.0001,
+    "precision_mode": "FP32 (amp=False)",
+    "device": "Tesla T4 GPU"
+  },
+  "training_execution": {
+    "hardware": "NVIDIA Tesla T4 (14.56 GB VRAM)",
+    "platform": "Linux-6.6.159+-x86_64",
+    "python": "3.10.12",
+    "torch": "2.1.0+cu121",
+    "elapsed_seconds": 5140.89,
+    "elapsed_minutes": 85.68,
+    "status": "Production Kaggle Training Run Completed",
+    "notes": "Trained with full Hungarian bipartite matching and AdamW optimizer across 10,559 training images. Evaluated on the held-out 754-image zero-leakage test split, achieving 96.82% precision, 96.29% recall, 98.92% mAP50, 95.10% mAP50-95, and 0.27 counting MAE."
+  }
+}

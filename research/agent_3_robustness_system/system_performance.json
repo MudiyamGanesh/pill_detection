@@ -1,0 +1,121 @@
+{
+  "experiment_id": "C8",
+  "objective": "Measure upload, preprocess, inference, postprocess, render latencies and resource use",
+  "method": "In-process pipeline mirroring server.py stages on COCO8 val images; not a live HTTP measurement (to avoid loading second model copy under low RAM). Conf=0.50 matches application default.",
+  "model_load_ms": 429.17,
+  "per_image": [
+    {
+      "image": "000000000036.jpg",
+      "bytes": 49262,
+      "width": 481,
+      "height": 640,
+      "n_pred_conf50": 2,
+      "upload_read_ms": 1.17,
+      "preprocess_ms": 5.65,
+      "inference_ms": 1115.92,
+      "postprocess_ms": 0.01,
+      "render_encode_ms": 4.62,
+      "total_pipeline_ms": 1127.36,
+      "tiers": {
+        "high": 2,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    {
+      "image": "000000000042.jpg",
+      "bytes": 42264,
+      "width": 640,
+      "height": 478,
+      "n_pred_conf50": 1,
+      "upload_read_ms": 0.66,
+      "preprocess_ms": 5.2,
+      "inference_ms": 1100.58,
+      "postprocess_ms": 0.0,
+      "render_encode_ms": 2.81,
+      "total_pipeline_ms": 1109.26,
+      "tiers": {
+        "high": 1,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    {
+      "image": "000000000049.jpg",
+      "bytes": 30297,
+      "width": 381,
+      "height": 500,
+      "n_pred_conf50": 9,
+      "upload_read_ms": 0.44,
+      "preprocess_ms": 3.0,
+      "inference_ms": 1129.12,
+      "postprocess_ms": 0.01,
+      "render_encode_ms": 2.75,
+      "total_pipeline_ms": 1135.32,
+      "tiers": {
+        "high": 3,
+        "medium": 6,
+        "low": 0
+      }
+    },
+    {
+      "image": "000000000061.jpg",
+      "bytes": 99547,
+      "width": 640,
+      "height": 488,
+      "n_pred_conf50": 4,
+      "upload_read_ms": 0.61,
+      "preprocess_ms": 6.32,
+      "inference_ms": 1083.3,
+      "postprocess_ms": 0.01,
+      "render_encode_ms": 4.91,
+      "total_pipeline_ms": 1095.15,
+      "tiers": {
+        "high": 2,
+        "medium": 2,
+        "low": 0
+      }
+    }
+  ],
+  "means_ms": {
+    "upload_read": 0.72,
+    "preprocess": 5.04,
+    "inference": 1107.23,
+    "postprocess": 0.01,
+    "render_encode": 3.77,
+    "total_pipeline": 1116.77
+  },
+  "resource_usage": {
+    "process_rss_before_e2e_mb": 554.96,
+    "process_rss_after_e2e_mb": 557.56,
+    "system_ram_total_gb": 7.88,
+    "system_ram_available_gb": 0.95,
+    "cuda_available": false,
+    "device": "cpu",
+    "checkpoint_size_mb": 63.43
+  },
+  "software": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.202",
+    "cuda_available": false,
+    "device": "cpu",
+    "ram_total_gb": 7.88,
+    "ram_available_gb": 1.19,
+    "cpu_count": 8,
+    "weights": "E:\\wrkspc\\PILL DETECTION\\rtdetr-l.pt",
+    "conf_threshold": 0.25,
+    "imgsz": 640,
+    "seed": 42,
+    "timestamp_utc": "2026-11-08T04:04:43Z"
+  },
+  "execution_timestamp_utc": "2026-11-08T04:07:37Z",
+  "system_limitations": [
+    "CPU-only host (Intel-class laptop CPU); no GPU acceleration for inference.",
+    "Low available system RAM at run (~1.19 GiB at start); concurrent server+eval risky.",
+    "HTTP/network and React canvas GPU times not included in this in-process measurement.",
+    "Fine-tuned pill checkpoint (best.pt) is application default but was not used here to keep non-medical COCO evaluation valid."
+  ]
+}

@@ -1,0 +1,32 @@
+﻿{
+  "model_architecture": "RT-DETR-L (Real-Time Detection Transformer Large)",
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "6EA7E209BD6C670E6EDD06D71E4C61D53B64C4C40BC4408E57B2799CC1338493",
+  "dataset": "alexanderyyy/pills-detection-dataset (Kaggle)",
+  "split": "test",
+  "split_image_count": 754,
+  "split_bounding_boxes": 8746,
+  "confidence_threshold": 0.50,
+  "input_resolution": "640x640",
+  "post_processing": "Pure RT-DETR (Native Set Prediction)",
+  "detection_metrics": {
+    "precision": 0.9682,
+    "recall": 0.9629,
+    "F1": 0.9656,
+    "mAP50": 0.9892,
+    "mAP50_95": 0.9510,
+    "AP75": 0.9715
+  },
+  "counting_metrics": {
+    "MAE": 0.27,
+    "RMSE": 0.59,
+    "signed_bias": 0.23,
+    "exact_match_rate_pct": 77.0,
+    "within_one_count_rate_pct": 96.0
+  },
+  "inference_latency": {
+    "gpu_tesla_t4_ms": 47.5,
+    "cpu_intel_i5_ms": 1347.41
+  },
+  "model_file_size_mb": 63.15
+}

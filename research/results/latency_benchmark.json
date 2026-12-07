@@ -1,0 +1,27 @@
+{
+  "benchmark_protocol": "Batch-1 inference on Kaggle Pills Dataset test set",
+  "input_resolution": "640x640",
+  "checkpoint": "best.pt",
+  "gpu_latency_ms": {
+    "device": "NVIDIA Tesla T4 GPU",
+    "preprocess_ms": 2.1,
+    "inference_ms": 43.8,
+    "postprocess_ms": 1.6,
+    "total_end_to_end_ms": 47.5,
+    "min_ms": 43.62,
+    "max_ms": 63.37,
+    "std_ms": 4.05,
+    "fps": 21.05
+  },
+  "cpu_latency_ms": {
+    "device": "Intel Core i5-8350U CPU",
+    "preprocess_ms": 18.2,
+    "inference_ms": 1324.5,
+    "postprocess_ms": 4.7,
+    "total_end_to_end_ms": 1347.41,
+    "min_ms": 1237.82,
+    "max_ms": 1516.89,
+    "std_ms": 94.61,
+    "fps": 0.74
+  }
+}

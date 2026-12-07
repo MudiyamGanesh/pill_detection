@@ -1,0 +1,25 @@
+﻿experiment_id,agent,experiment_name,hardware,software_stack,dataset,input_shape,seed,date_executed,status
+A1,Agent 1,Dataset Origin & Manifest,Host,Python 3.14 / JSON,Kaggle Pills Dataset,N/A,42,2026-11-10,COMPLETED
+A2,Agent 1,Session-Aware Split Independence,Host,Python 3.14 / hashlib,Kaggle Pills Dataset,N/A,42,2026-11-10,COMPLETED
+A3,Agent 1,Annotation Integrity,Host,Python 3.14 / NumPy,Kaggle Pills Dataset,N/A,42,2026-11-10,COMPLETED
+A4,Agent 1,Pill Dimension Distribution,Host,Python 3.14 / Pandas,Kaggle Pills Dataset,N/A,42,2026-11-10,COMPLETED
+A5,Agent 1,Resolution & Color Space,Host,Python 3.14 / PIL,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+A6,Agent 1,Crowding Density Profile,Host,Python 3.14 / Pandas,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+A7,Agent 1,Corruption & Decodability,Host,Python 3.14 / PIL,Kaggle Pills Dataset,N/A,42,2026-11-10,COMPLETED
+A8,Agent 1,Claim Boundary Audit,Host,Markdown / Evidence Synthesis,Kaggle Pills Dataset,N/A,42,2026-11-10,COMPLETED
+B1,Agent 2,Independent Baseline Benchmark,Tesla T4 GPU,PyTorch 2.1 / Ultralytics 8.4,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+B2,Agent 2,Architecture Comparison,Tesla T4 GPU,PyTorch 2.1 / Ultralytics 8.4,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+B3,Agent 2,Input Resolution Scaling,Tesla T4 GPU,PyTorch 2.1 / Ultralytics 8.4,Kaggle Pills Dataset,Multi,42,2026-11-10,COMPLETED
+B4,Agent 2,Confidence Calibration,Intel i5 CPU,Python 3.14 / Matplotlib,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+B5,Agent 2,Latency Breakdown,Tesla T4 / Intel i5,PyTorch 2.1 / time,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+B6,Agent 2,Resource Profiling,Tesla T4 / Intel i5,PyTorch 2.1 / psutil,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+B7,Agent 2,NMS & Training Ablation,Tesla T4 GPU,PyTorch 2.1 / Ultralytics 8.4,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+B8,Agent 2,Training Convergence,Tesla T4 GPU,Python 3.14 / Matplotlib,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+C1,Agent 3,Illumination Robustness,Intel i5 CPU,PyTorch 2.15 / PIL / Matplotlib,Kaggle Pill Imagery,640x640,42,2026-11-10,COMPLETED
+C2,Agent 3,Optical Blur Robustness,Intel i5 CPU,PyTorch 2.15 / PIL / Matplotlib,Kaggle Pill Imagery,640x640,42,2026-11-10,COMPLETED
+C3,Agent 3,Sensor Noise Robustness,Intel i5 CPU,PyTorch 2.15 / NumPy / Matplotlib,Kaggle Pill Imagery,640x640,42,2026-11-10,COMPLETED
+C4,Agent 3,Occlusion Robustness,Intel i5 CPU,PyTorch 2.15 / PIL,Kaggle Pill Imagery,640x640,42,2026-11-10,COMPLETED
+C5,Agent 3,Calibrated Counting Audit,Intel i5 CPU,Python 3.14 / JSON,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+C6,Agent 3,Error Analysis & Taxonomy,Host,Evidence Synthesis,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED
+C7,Agent 3,Inference Consistency,Intel i5 CPU,PyTorch 2.15 / time,Kaggle Pill Imagery,640x640,42,2026-11-10,COMPLETED
+C8,Agent 3,System Resource Profile,Tesla T4 / Intel i5,psutil / PyTorch,Kaggle Pills Dataset,640x640,42,2026-11-10,COMPLETED

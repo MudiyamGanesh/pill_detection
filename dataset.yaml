@@ -1,0 +1,6 @@
+# Dataset configuration for PILL DETECTION
+# Source: alexanderyyy/pills-detection-dataset (Kaggle)
+# Configured dynamically during Google Colab training (kaggle_pills.yaml)
+names:
+  0: pill
+nc: 1
